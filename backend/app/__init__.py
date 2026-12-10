@@ -1,0 +1,1 @@
+"""SetupScout backend package."""

@@ -1,0 +1,115 @@
+app:
+  name: SetupScout
+  timezone: Asia/Kolkata
+  host: 127.0.0.1
+  port: 8000
+  db_path: data/setupscout.db
+data:
+  primary_provider: angel_one
+  fallback_provider: yahoo
+  symbols:
+  - NIFTY
+  - BANKNIFTY
+  timeframes:
+  - 5m
+  - 15m
+  instrument_master_url: https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json
+  instrument_master_cache: data/instrument_master.json
+  holidays:
+  - '2026-01-26'
+  - '2026-03-03'
+  - '2026-03-26'
+  - '2026-04-03'
+  - '2026-04-14'
+  - '2026-05-01'
+  - '2026-08-15'
+  - '2026-10-02'
+  - '2026-11-10'
+  - '2026-12-25'
+  special_sessions: {}
+session:
+  market_open: 09:15
+  market_close: '15:30'
+  entry_cutoff: '14:45'
+  squareoff_time: '15:15'
+  stale_after_minutes: 10
+costs:
+  last_verified: '2026-01-01'
+  cost_bps_round_trip: 8.0
+  slippage_bps_per_side: 1.0
+  min_risk_bps: 10.0
+  risk_pct_per_trade: 1.0
+backtest:
+  in_sample_split: 0.7
+  min_trades_warning: 100
+  periods:
+    oldest: ["2022-11-02", "2024-04-30"]
+    middle: ["2024-05-01", "2025-12-10"]
+    vault: ["2025-12-11", "2026-12-10"]
+ranker:
+  max_active_per_symbol: 1
+  max_cards_per_symbol_per_day: 2
+  require_positive_oos: true
+  confluence_window_minutes: 20
+options:
+  moneyness: ATM
+  expiry_preference: nearest_weekly
+  assumed_atm_delta: 0.5
+strategies:
+  orb:
+    enabled: true
+    timeframes:
+    - 5m
+    - 15m
+    or_minutes: 15
+    rr: 2.0
+    max_trades_per_day: 1
+    trail_be_at_r: 1.0
+    trail_bars: 2
+    max_slippage_pts: 25.0
+    valid_minutes: 30
+  failed_orb:
+    enabled: true
+    timeframes:
+    - 5m
+    - 15m
+    or_minutes: 15
+    fail_bars: 3
+    rr: 2.0
+    max_trades_per_day: 1
+    trail_be_at_r: 1.0
+    trail_bars: 2
+    max_slippage_pts: 25.0
+    valid_minutes: 30
+  ema_pullback:
+    enabled: true
+    timeframes:
+    - 5m
+    - 15m
+    ema_fast: 9
+    ema_slow: 20
+    skip_minutes: 30
+    rr: 2.0
+    max_trades_per_day: 1
+    trail_be_at_r: 1.0
+    trail_bars: 2
+    max_slippage_pts: 25.0
+    valid_minutes: 30
+  cpr_breakout:
+    enabled: true
+    timeframes:
+    - 15m
+    or_minutes: 15
+    rr: 2.0
+    max_trades_per_day: 1
+    requires_filter: narrow_cpr
+    cpr_narrow_threshold_pct: 0.25
+    trail_be_at_r: 1.0
+    trail_bars: 2
+    max_slippage_pts: 25.0
+    valid_minutes: 30
+alerts:
+  telegram_enabled: true
+  outage_cooldown_minutes: 15
+  sound_enabled: true
+  browser_notifications: true

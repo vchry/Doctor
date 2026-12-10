@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+.btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn:hover {
+  border-color: var(--accent-blue);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-long {
+  background: var(--long-bg);
+  border-color: var(--long-color);
+  color: var(--long-color);
+}
+
+.btn-short {
+  background: var(--short-bg);
+  border-color: var(--short-color);
+  color: var(--short-color);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+}
+
+.badge-long {
+  background: var(--long-bg);
+  color: var(--long-color);
+  border-color: var(--long-color);
+}
+
+.badge-short {
+  background: var(--short-bg);
+  color: var(--short-color);
+  border-color: var(--short-color);
+}
+
+.badge-warn {
+  background: var(--warn-bg);
+  color: var(--warn-color);
+  border-color: var(--warn-color);
+}
+
+.badge-muted {
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.disclaimer-footer {
+  margin-top: 2rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.85rem;
+}
