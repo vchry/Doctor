@@ -161,6 +161,27 @@ def run_strategy_backtest(
     # Hide vault data completely unless --vault is passed
     if not include_vault and middle_b is not None:
         df = df[df["date"] <= middle_b[1]].reset_index(drop=True)
+        if df.empty:
+            empty_m = compute_metrics([], cost_model.risk_pct_per_trade)
+            return {
+                "strategy": strategy.name,
+                "symbol": symbol.upper(),
+                "timeframe": timeframe,
+                "trades": [],
+                "excluded_days": [],
+                "all": empty_m,
+                "in_sample": empty_m,
+                "out_of_sample": empty_m,
+                "oldest": empty_m,
+                "middle": empty_m,
+                "vault": None,
+                "vault_opened": include_vault,
+                "pre_vault": empty_m,
+                "pre_vault_scorecard": evaluate_pre_vault_scorecard(empty_m, empty_m, empty_m),
+                "rules_comparison": {"baseline": empty_m, "with_daily_rules": empty_m},
+                "scorecard": evaluate_scorecard(empty_m, empty_m, empty_m, empty_m),
+                "passes_gate_1": False,
+            }
 
     df_15m = None
     if extra_15m_df is not None and not extra_15m_df.empty:

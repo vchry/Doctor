@@ -110,11 +110,11 @@ def test_metrics_na_under_30_trades_and_cost_r():
 
 def test_backtest_excludes_special_session_and_missing_bars():
     d1 = [
-        {"datetime": datetime(2026, 6, 1, 9, 15) + timedelta(minutes=5 * i), "open": 22000.0, "high": 22020.0, "low": 21990.0, "close": 22010.0, "volume": 100}
+        {"datetime": datetime(2025, 6, 1, 9, 15) + timedelta(minutes=5 * i), "open": 22000.0, "high": 22020.0, "low": 21990.0, "close": 22010.0, "volume": 100}
         for i in range(10)
     ]
     d2 = [
-        {"datetime": datetime(2026, 6, 2, 9, 15) + timedelta(minutes=5 * i), "open": 22000.0, "high": 22020.0, "low": 21990.0, "close": 22010.0, "volume": 100}
+        {"datetime": datetime(2025, 6, 2, 9, 15) + timedelta(minutes=5 * i), "open": 22000.0, "high": 22020.0, "low": 21990.0, "close": 22010.0, "volume": 100}
         for i in range(75)
         if i != 1
     ]
@@ -122,7 +122,7 @@ def test_backtest_excludes_special_session_and_missing_bars():
     for i in range(75):
         if i == 5:
             continue
-        ts = datetime(2026, 6, 3, 9, 15) + timedelta(minutes=5 * i)
+        ts = datetime(2025, 6, 3, 9, 15) + timedelta(minutes=5 * i)
         if i < 3:
             o, h, l, c = 22010.0, 22040.0, 22000.0, 22020.0
         elif i == 3:
@@ -136,9 +136,9 @@ def test_backtest_excludes_special_session_and_missing_bars():
     assert len(res["trades"]) == 0
     reasons = {e["date"]: e["reason"] for e in res["excluded_days"]}
     assert reasons == {
-        "2026-06-01": "special_session",
-        "2026-06-02": "missing_opening_range_bars",
-        "2026-06-03": "missing_bars_during_trade",
+        "2025-06-01": "special_session",
+        "2025-06-02": "missing_opening_range_bars",
+        "2025-06-03": "missing_bars_during_trade",
     }
 
 
